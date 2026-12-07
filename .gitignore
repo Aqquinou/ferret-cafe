@@ -1,0 +1,28 @@
+# Variables de entorno reales
+.env
+.env.local
+.env.*.local
+
+# Backend
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Sistemas operativos e IDEs
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.log
+
+# Dependencias y archivos generados
+node_modules/
+dist/
+target/
+
+# Archivos locales de configuración
+.env.*
+!.env.example
