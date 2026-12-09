@@ -23,8 +23,9 @@ export default function Footer() {
           </div>
           <div className="col-md-4 col-sm-6">
             <div className="footer-title">Visítanos</div>
-            <p className="footer-link mb-1">Calle de los sauces 42, colonia Centro</p>
-            <p className="footer-link mb-1">Lunes a domingo · 8:00 a 20:00</p>
+            <p className="footer-link mb-1">Calle de los sauces #42, colonia Centro</p>
+            <p className="footer-link mb-1">Cuernavaca, morelos</p>
+            <p className="footer-link mb-1">Lunes a domingo · 7:00 a 21:00</p>
           </div>
         </div>
         <div className="footer-bottom">
