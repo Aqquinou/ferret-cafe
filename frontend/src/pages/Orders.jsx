@@ -4,6 +4,7 @@ import { ordersApi } from '../api/orders'
 import { getErrorMessage } from '../api/client'
 import { useToast } from '../context/ToastContext'
 import { useAuth } from '../context/AuthContext'
+import { assetUrl } from '../lib/assetUrl'
 
 const STATUS_LABELS = {
   PENDIENTE: 'Pendiente',
@@ -89,7 +90,7 @@ export default function Orders() {
               <div className="border-top mt-3 pt-3">
                 {order.items.map((item) => (
                   <div className="d-flex align-items-center gap-3 mb-2" key={item.id}>
-                    <img src={item.imageUrl || '/images/products/latte-vainilla.jpg'} alt={item.productName}
+                    <img src={assetUrl(item.imageUrl || '/images/products/latte-vainilla.jpg')} alt={item.productName}
                       width="42" height="42" style={{ objectFit: 'cover', borderRadius: 2 }} />
                     <span className="flex-grow-1 small">{item.productName}</span>
                     <span className="text-muted small">×{item.quantity}</span>

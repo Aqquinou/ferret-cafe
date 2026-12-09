@@ -76,12 +76,12 @@ Para apuntar a otro backend, puedes configurar la variable `VITE_API_URL`:
 VITE_API_URL=http://localhost:8081/api npm run dev
 ```
 
-**Nota:** Cuando el proyecto se ejecuta con Docker, el frontend utiliza `/api` como dirección base y Nginx redirige las peticiones al contenedor del backend.
+**Nota:** En desarrollo con Vite, el proxy local de Vite redirige `/api` al backend.
 
 ## 4. Ejecución completa con Docker Compose
 
 ```bash
-cp .env.example .env      # ajusta los secretos antes de usarlo en producción
+cp .env.example .env      # opcional: configura el entorno local; .env está ignorado por Git
 docker compose up --build -d
 docker compose ps
 docker compose down       # NO elimina el volumen postgres_data
@@ -91,9 +91,12 @@ docker compose down       # NO elimina el volumen postgres_data
 - Backend: `http://localhost:8081/api` (puerto configurable con `BACKEND_PORT`).
 - PostgreSQL: `127.0.0.1:5432`, volumen persistente `postgres_data`.
 - El backend espera a que PostgreSQL esté `healthy`; el frontend espera al backend.
-- Nginx sirve el build de React, redirige `/api` al backend y soporta rutas de React Router.
+- Nginx local sirve el build de React, redirige `/api` al backend y soporta rutas de React Router.
 
-> Nota: los valores por defecto de `.env.example` son **de desarrollo**. En producción define `JWT_SECRET`, `DB_PASSWORD` y `FERRET_SUPERADMIN_PASSWORD` con valores propios. Nunca subas `.env` a Git.
+> Los valores por defecto de `.env.example` y de `application.properties` son **solo para desarrollo local**.
+> No uses el `docker-compose.yml` de desarrollo en el servidor compartido ni publiques esas credenciales.
+> `.env` está ignorado por Git. En el despliegue, los secretos se administran en las credenciales de Jenkins;
+> nunca subas un `.env` real.
 
 ---
 
@@ -183,7 +186,9 @@ Las pruebas de integración usan H2 en memoria (`src/test/resources/application.
 
 ## 10. Jenkins y despliegue
 
-`Jenkinsfile` contiene un pipeline base: compilación y pruebas Maven, build de frontend, construcción opcional de imágenes Docker (`BUILD_DOCKER_IMAGES=true`) y una etapa de preparación. No incluye credenciales AWS ni datos ficticios; la integración con EC2, DuckDNS, Nginx y Certbot se agregará después.
+`Jenkinsfile` despliega las ramas `test` y `prod` en el servidor compartido. Jenkins toma las variables desde las credenciales tipo **Secret file** `ferret-test` y `ferret-prod`; usa `deploy.env.example` como plantilla, pero no subas el archivo real. El compose `docker-compose.deploy.yml` usa la PostgreSQL compartida y la red del Nginx central, sin publicar puertos. La aplicación queda bajo `/integradora/test/ferret/` o `/integradora/ferret/`.
+
+El frontend de despliegue sirve únicamente los archivos estáticos: el Nginx central enruta la API. Para conservar el funcionamiento local de `docker compose up`, el compose local monta `frontend/nginx.local.conf`, que sí hace proxy de `/api` al backend. No crees ni subas un `.env` con secretos de despliegue; Luis configura las credenciales y redes del servidor.
 
 ---
 

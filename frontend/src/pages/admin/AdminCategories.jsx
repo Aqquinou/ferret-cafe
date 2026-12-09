@@ -3,6 +3,7 @@ import AdminModal from '../../components/AdminModal'
 import { catalogApi } from '../../api/catalog'
 import { getErrorMessage } from '../../api/client'
 import { useToast } from '../../context/ToastContext'
+import { assetUrl } from '../../lib/assetUrl'
 
 const EMPTY_FORM = { name: '', description: '', imageUrl: '', active: true }
 
@@ -91,7 +92,7 @@ export default function AdminCategories() {
             <tbody>
               {categories.map((category) => (
                 <tr key={category.id}>
-                  <td><img src={category.imageUrl} alt={category.name} loading="lazy" /></td>
+                  <td><img src={assetUrl(category.imageUrl)} alt={category.name} loading="lazy" /></td>
                   <td><strong>{category.name}</strong></td>
                   <td className="text-muted">{category.description}</td>
                   <td><span className={`admin-badge ${category.active ? '' : 'off'}`}>{category.active ? 'Activa' : 'Inactiva'}</span></td>

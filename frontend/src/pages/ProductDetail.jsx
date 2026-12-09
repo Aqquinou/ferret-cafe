@@ -5,6 +5,7 @@ import { getErrorMessage } from '../api/client'
 import ProductCard from '../components/ProductCard'
 import { useCart } from '../context/CartContext'
 import { useToast } from '../context/ToastContext'
+import { assetUrl } from '../lib/assetUrl'
 
 export default function ProductDetail() {
   const { id } = useParams()
@@ -38,7 +39,7 @@ export default function ProductDetail() {
         </nav>
         <div className="row g-5 align-items-center">
           <div className="col-lg-6">
-            <img className="detail-img" src={product.imageUrl} alt={product.name} />
+            <img className="detail-img" src={assetUrl(product.imageUrl)} alt={product.name} />
           </div>
           <div className="col-lg-6">
             <span className="detail-meta">{product.categoryName}</span>

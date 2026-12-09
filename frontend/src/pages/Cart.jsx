@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { ordersApi } from '../api/orders'
 import { getErrorMessage } from '../api/client'
+import { assetUrl } from '../lib/assetUrl'
 
 export default function Cart() {
   const { items, total, setQuantity, remove, clear } = useCart()
@@ -62,7 +63,7 @@ export default function Cart() {
                 <div className="admin-card">
                   {items.map((item) => (
                     <div className="cart-item" key={item.productId}>
-                      <img src={item.imageUrl || '/images/products/latte-vainilla.jpg'} alt={item.name} />
+                      <img src={assetUrl(item.imageUrl || '/images/products/latte-vainilla.jpg')} alt={item.name} />
                       <div>
                         <Link to={`/menu/${item.productId}`} className="product-card-title d-block" style={{ fontSize: '1.35rem' }}>{item.name}</Link>
                         <div className="text-muted small">${item.price.toFixed(2)} c/u</div>

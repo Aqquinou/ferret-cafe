@@ -5,7 +5,9 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 ARG VITE_API_URL=/api
+ARG VITE_BASE=/
 ENV VITE_API_URL=$VITE_API_URL
+ENV VITE_BASE=$VITE_BASE
 RUN npm run build
 
 # ---- Servicio estático con proxy inverso hacia el backend ----

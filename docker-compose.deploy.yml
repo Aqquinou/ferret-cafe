@@ -1,0 +1,64 @@
+# Despliegue de Ferret Cafe en integradora (test y prod). UN solo compose para los dos entornos;
+# el entorno sale de ENV_ENTORNO (rama del job de Jenkins). Las variables vienen de la credencial
+# "Secret file" ferret-<entorno> (formato: deploy.env.example).
+#
+# Diferencias con docker-compose.yml (el de desarrollo local):
+#  - SIN servicio postgres: se usa la Postgres compartida (integradora-postgres), un schema por entorno.
+#  - SIN puertos publicados: el Nginx central de integradora llega a los contenedores por redes de Docker.
+#  - Nombres de contenedor por entorno, para que test y prod convivan.
+#  - Los secretos NO tienen valor por omision: si faltan, compose se niega a arrancar.
+services:
+  ferret-backend:
+    build:
+      context: ./backend
+    image: ferret-backend:${ENV_ENTORNO:?Falta ENV_ENTORNO}
+    container_name: ferret-${ENV_ENTORNO}-servicios
+    restart: unless-stopped
+    # El servidor tiene 2 GB y comparte memoria con otras apps: la JVM debe llevar tope.
+    mem_limit: 512m
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx256m -XX:+UseSerialGC -XX:MaxMetaspaceSize=128m"
+      # currentSchema: el usuario solo tiene permiso sobre su schema (ver preparar-esquema.sh)
+      DB_URL: jdbc:postgresql://integradora-postgres:5432/${ENV_DB_NAME:-integradora}?currentSchema=${ENV_DB_SCHEMA:?Falta ENV_DB_SCHEMA}
+      DB_USERNAME: ${ENV_DB_USER:?Falta ENV_DB_USER}
+      DB_PASSWORD: ${ENV_DB_PASS:?Falta ENV_DB_PASS}
+      JPA_DDL_AUTO: update
+      SERVER_PORT: 8080
+      JWT_SECRET: ${ENV_JWT_SECRET:?Falta ENV_JWT_SECRET}
+      JWT_EXPIRATION_MS: ${ENV_JWT_EXPIRATION_MS:-86400000}
+      FERRET_SUPERADMIN_NAME: ${ENV_SUPERADMIN_NAME:-Ferret Master}
+      FERRET_SUPERADMIN_EMAIL: ${ENV_SUPERADMIN_EMAIL:?Falta ENV_SUPERADMIN_EMAIL}
+      FERRET_SUPERADMIN_PASSWORD: ${ENV_SUPERADMIN_PASSWORD:?Falta ENV_SUPERADMIN_PASSWORD}
+      # La web comparte dominio con la API: el origen es el del sitio, sin la ruta
+      CORS_ALLOWED_ORIGINS: ${ENV_PUBLIC_ORIGIN:?Falta ENV_PUBLIC_ORIGIN}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8080/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    networks:
+      - integradora-api
+      - integradora-db
+
+  ferret-frontend:
+    build:
+      context: ./frontend
+      args:
+        # Ruta publica del sitio y de su API (con barra final en BASE)
+        VITE_BASE: ${ENV_BASE:?Falta ENV_BASE}
+        VITE_API_URL: ${ENV_API_URL:?Falta ENV_API_URL}
+    image: ferret-frontend:${ENV_ENTORNO}
+    container_name: ferret-${ENV_ENTORNO}-cliente
+    restart: unless-stopped
+    mem_limit: 64m
+    networks:
+      - integradora-web
+
+networks:
+  integradora-web:
+    external: true
+  integradora-api:
+    external: true
+  integradora-db:
+    external: true
