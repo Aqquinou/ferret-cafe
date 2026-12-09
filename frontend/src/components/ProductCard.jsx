@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useToast } from '../context/ToastContext'
+import { assetUrl } from '../lib/assetUrl'
 
 export default function ProductCard({ product }) {
   const { add } = useCart()
@@ -20,7 +21,7 @@ export default function ProductCard({ product }) {
       <Link to={`/menu/${product.id}`}>
         <img
           className="product-card-img"
-          src={product.imageUrl || '/images/products/latte-vainilla.jpg'}
+          src={assetUrl(product.imageUrl || '/images/products/latte-vainilla.jpg')}
           alt={product.name}
           loading="lazy"
         />

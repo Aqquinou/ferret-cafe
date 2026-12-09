@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
 import { catalogApi } from '../api/catalog'
 import { getErrorMessage } from '../api/client'
+import { assetUrl } from '../lib/assetUrl'
 
 export default function Home() {
   const [featured, setFeatured] = useState([])
@@ -65,7 +66,7 @@ export default function Home() {
         <div className="container">
           <div className="story-grid">
             <div className="story-image">
-              <img src="/images/historia.jpg" alt="Tazas de café compartidas en Ferret Café" loading="lazy" />
+              <img src={assetUrl('/images/historia.jpg')} alt="Tazas de café compartidas en Ferret Café" loading="lazy" />
               <div className="image-frame" />
             </div>
             <div className="story-copy">
@@ -96,13 +97,13 @@ export default function Home() {
             <p className="section-sub">Luz natural, plantas, madera y el sonido suave de la máquina de espresso.</p>
           </div>
           <div className="gallery-grid">
-            <div className="gallery-item"><img src="/images/ambiente-1.jpg" alt="Mesa junto a la ventana" loading="lazy" /><span>Junto a la ventana</span></div>
-            <div className="gallery-item"><img src="/images/ambiente-2.jpg" alt="Interior cálido de la cafetería" loading="lazy" /><span>Nuestro interior</span></div>
-            <div className="gallery-item"><img src="/images/ambiente-3.jpg" alt="Espacio de trabajo y lectura" loading="lazy" /><span>Rincones de lectura</span></div>
+            <div className="gallery-item"><img src={assetUrl('/images/ambiente-1.jpg')} alt="Mesa junto a la ventana" loading="lazy" /><span>Junto a la ventana</span></div>
+            <div className="gallery-item"><img src={assetUrl('/images/ambiente-2.jpg')} alt="Interior cálido de la cafetería" loading="lazy" /><span>Nuestro interior</span></div>
+            <div className="gallery-item"><img src={assetUrl('/images/ambiente-3.jpg')} alt="Espacio de trabajo y lectura" loading="lazy" /><span>Rincones de lectura</span></div>
           </div>
           <div className="row align-items-center mt-5 gy-4">
             <div className="col-md-5">
-              <img src="/images/ferret-window.jpg" alt="Hurón asomándose" className="w-100" style={{ borderRadius: 3 }} loading="lazy" />
+              <img src={assetUrl('/images/ferret-window.jpg')} alt="Hurón asomándose" className="w-100" style={{ borderRadius: 3 }} loading="lazy" />
             </div>
             <div className="col-md-7">
               <span className="eyebrow">Nuestros anfitriones</span>
@@ -130,7 +131,7 @@ export default function Home() {
               <Link to="/menu" className="btn btn-sage">Pedir ahora</Link>
             </div>
             <div className="col-lg-5">
-              <img src="/images/promo.jpg" alt="Vertiendo un latte" className="w-100" style={{ borderRadius: 3, maxHeight: 340, objectFit: 'cover' }} loading="lazy" />
+              <img src={assetUrl('/images/promo.jpg')} alt="Vertiendo un latte" className="w-100" style={{ borderRadius: 3, maxHeight: 340, objectFit: 'cover' }} loading="lazy" />
             </div>
           </div>
         </div>

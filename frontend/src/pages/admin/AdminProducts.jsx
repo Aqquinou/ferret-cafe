@@ -3,6 +3,7 @@ import AdminModal from '../../components/AdminModal'
 import { catalogApi } from '../../api/catalog'
 import { getErrorMessage } from '../../api/client'
 import { useToast } from '../../context/ToastContext'
+import { assetUrl } from '../../lib/assetUrl'
 
 const EMPTY_FORM = { name: '', description: '', price: '', imageUrl: '', categoryId: '', available: true }
 
@@ -104,7 +105,7 @@ export default function AdminProducts() {
             <tbody>
               {products.map((product) => (
                 <tr key={product.id}>
-                  <td><img src={product.imageUrl} alt={product.name} loading="lazy" /></td>
+                  <td><img src={assetUrl(product.imageUrl)} alt={product.name} loading="lazy" /></td>
                   <td><strong>{product.name}</strong><div className="text-muted small" style={{ maxWidth: '260px' }}>{product.description}</div></td>
                   <td>{product.categoryName}</td>
                   <td>${Number(product.price).toFixed(2)}</td>
