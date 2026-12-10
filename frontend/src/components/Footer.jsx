@@ -8,7 +8,7 @@ export default function Footer() {
           <div className="col-md-4">
             <div className="footer-brand">Ferret Café</div>
             <p className="small text-muted mt-3" style={{ maxWidth: '320px' }}>
-              Un rincón para el café lento, los postres caseros y la compañía de nuestros hurones.
+              Un rincón para el café caliente, los postres caseros y la compañía de nuestros lindos.
             </p>
             <div className="social-links mt-3">
               <a href="https://www.instagram.com/aqu.tsx?lqvp=MTdkMzg2bnQ2dmFwYg%3D%3D&utm_source=qr" target="_blank" rel="noreferrer" aria-label="Instagram">ig</a>
