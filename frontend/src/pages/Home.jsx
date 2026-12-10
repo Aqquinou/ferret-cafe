@@ -23,7 +23,7 @@ export default function Home() {
         <div className="container">
           <div className="hero-copy">
             <span className="hero-eyebrow">Café de especialidad & hurones</span>
-            <h1 className="hero-title">Un café para<br /><em>quedarse</em> un rato</h1>
+            <h1 className="hero-title">Un trollfaceeee para<br /><em>quedarse</em> un rato</h1>
             <p className="hero-text">
               Tazas preparadas con calma, postres recién horneados y la compañía curiosa de nuestros hurones.
               Tu rincón favorito en la ciudad.
